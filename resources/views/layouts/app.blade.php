@@ -6,18 +6,19 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#102a43">
     <meta name="description" content="ASAP — Aplikasi Siaga Api & Penyelamatan. Lapor Cepat, Tangani Tepat.">
+    <link rel="icon" type="image/png" href="{{ asset('images/asap-mark.png') }}">
     <title>{{ $title ?? 'ASAP — Aplikasi Siaga Api & Penyelamatan' }}</title>
     <style>
         :root { --ink:#102a43; --muted:#486581; --cream:#f7f9fc; --card:#fff; --line:#d9e2ec; --orange:#d9482b; --orange-dark:#a8321f; --teal:#087f76; --navy:#102a43; --soft:#fff0e9; --shadow:0 18px 50px rgba(16,42,67,.12); }
-        * { box-sizing:border-box; }
+        *, *::before, *::after { box-sizing:border-box; }
         html { scroll-behavior:smooth; }
-        body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; }
+        body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
         a { color:inherit; }
         .shell { width:min(1160px,calc(100% - 40px)); margin:auto; }
         .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 0; }
-        .brand-lockup { display:flex; align-items:center; gap:12px; text-decoration:none; }
+        .brand-lockup { display:flex; align-items:center; gap:12px; text-decoration:none; min-width:0; }
         .brand { display:flex; align-items:center; gap:9px; text-decoration:none; font-weight:900; letter-spacing:-.04em; font-size:1.35rem; }
-        .brand img { width:2rem; height:2rem; object-fit:contain; border-radius:10px; border:2px solid #fff; box-shadow:0 2px 8px rgba(16,42,67,.18); }
+        .brand img { width:2rem; height:2rem; object-fit:contain; }
         .brand-copy { display:block; line-height:1.05; }
         .brand-copy small { display:block; color:var(--muted); font-size:.68rem; letter-spacing:.01em; font-weight:700; margin-top:4px; }
         .unesa-mark { display:flex; align-items:center; gap:9px; padding-left:12px; border-left:1px solid var(--line); color:var(--navy); }
@@ -33,6 +34,8 @@
         .footer-identity img { width:auto; height:2.25rem; object-fit:contain; }
         .footer-identity img:first-child { width:2.25rem; }
         .footer-identity img + img { height:2.75rem; padding-left:14px; border-left:1px solid var(--line); }
+        .nav-toggle { display:none; min-height:44px; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
+        .nav-toggle-icon { display:inline-block; margin-right:7px; font-size:1.2rem; line-height:1; }
         .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
         .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
         .nav-links a:hover, .nav-links a:focus { background:#fff; outline:3px solid #ffd3c6; }
@@ -52,13 +55,13 @@
         .section { padding:58px 0; }
         .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:25px; }
         .section-head p { color:var(--muted); margin:0; }
-        .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .grid { display:grid; grid-template-columns:1fr; gap:18px; }
         .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:25px; box-shadow:0 8px 25px rgba(28,43,54,.04); }
         .card h3 { font-size:1.25rem; }
         .card p { color:var(--muted); margin:0; }
         .form-wrap { max-width:800px; margin:40px auto 80px; }
         .form-card { background:#fff; border:1px solid var(--line); border-radius:24px; padding:clamp(22px,5vw,44px); box-shadow:var(--shadow); }
-        .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+        .form-grid { display:grid; grid-template-columns:1fr; gap:18px; }
         .field { display:flex; flex-direction:column; gap:7px; }
         .field.full { grid-column:1/-1; }
         label { font-weight:800; }
@@ -76,7 +79,29 @@
         .skip-link:focus { left:8px; }
         .pill { display:inline-flex; border-radius:999px; padding:5px 11px; background:#fff0e9; color:var(--orange-dark); font-size:.85rem; font-weight:800; }
         .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-        @media (max-width:760px) { .shell { width:min(100% - 28px,600px); } .nav { align-items:flex-start; flex-direction:column; } .nav-links { justify-content:flex-start; } .hero { grid-template-columns:1fr; padding-top:32px; gap:25px; } .grid,.form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } .section-head { display:block; } }
+        @media (min-width:640px) { .grid,.form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (min-width:1024px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (max-width:900px) {
+            .shell { width:min(100% - 28px,760px); }
+            .nav { align-items:center; gap:12px; }
+            .nav-toggle { display:block; }
+            .nav-links { display:none; width:100%; align-items:stretch; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); }
+            .nav-links.is-open { display:flex; }
+            .nav-links a { width:100%; }
+            .nav-links .button { width:100%; }
+            .hero { grid-template-columns:1fr; padding-top:32px; gap:25px; }
+            .section-head { align-items:flex-start; flex-direction:column; }
+        }
+        @media (max-width:639px) {
+            .shell { width:calc(100% - 28px); }
+            .brand-copy small,.unesa-copy small { display:none; }
+            .brand-lockup { gap:8px; }
+            .unesa-mark { padding-left:8px; }
+            .actions { flex-direction:column; align-items:stretch; }
+            .actions .button, .form-card form > .button, .field > .button { width:100%; }
+            .hero-card { padding:22px; }
+            .section { padding:40px 0; }
+        }
     </style>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
@@ -89,7 +114,8 @@
                 <a class="brand" href="{{ url('/') }}"><img class="h-8 w-8" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><span class="brand-copy">ASAP<small>Aplikasi Siaga Api &amp; Penyelamatan</small></span></a>
                 <div class="unesa-mark"><img class="h-8 w-8" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"><span class="unesa-copy">UNESA<small>Universitas Negeri Surabaya</small></span></div>
             </div>
-            <div class="nav-links">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="nav-toggle-icon" aria-hidden="true">☰</span>Menu</button>
+            <div id="primary-navigation" class="nav-links">
                 <a href="{{ route('public.smoke-advisories') }}">Informasi dampak asap</a>
                 <a href="{{ url('/') }}#cara-aman">Cara aman</a>
                 <a href="{{ url('/lapor') }}">Lapor kejadian</a>
@@ -101,5 +127,15 @@
     <main id="main-content">@yield('content')</main>
     <footer class="footer"><div class="shell"><div class="footer-identity"><img class="h-9 w-9" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><img class="h-9 w-auto" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"></div><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan perguruan tinggi untuk lingkungan yang lebih aman.</span></div></footer>
     @stack('scripts')
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('#primary-navigation');
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('is-open');
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
+    </script>
 </body>
 </html>

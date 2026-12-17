@@ -14,6 +14,11 @@
 }
 
 @layer base {
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
     body {
         @apply bg-slate-50 text-ink-900 antialiased;
     }
@@ -28,18 +33,18 @@
 }
 
 @layer components {
-    .shell { @apply mx-auto w-[min(1160px,calc(100%-2rem))]; }
+    .shell { @apply mx-auto w-[calc(100%-1.75rem)] sm:w-[min(1160px,calc(100%-2.5rem))]; }
     .nav { @apply flex items-center justify-between gap-6 py-5; }
-    .brand img { @apply h-8 w-8 rounded-xl border-2 border-white object-contain shadow-md; }
+    .brand img { @apply h-8 w-8 object-contain; }
     .nav-links a:not(.button) { @apply rounded-xl px-3.5 py-2.5 font-bold text-ink-900 no-underline transition hover:bg-white hover:text-asap-700; }
-    .button { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-asap-500 px-5 py-3 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-asap-600; }
+    .button { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-asap-500 px-5 py-3 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-asap-600; }
     .button.secondary { @apply border border-line bg-white text-ink-900 shadow-none hover:border-asap-500 hover:bg-asap-50; }
     .button.teal { @apply bg-daun-500 shadow-lg shadow-teal-100 hover:bg-daun-700; }
     .card, .form-card { @apply rounded-2xl border border-line bg-white p-6 shadow-sm; }
     .hero-card { @apply rounded-2xl border border-asap-100 bg-asap-50 p-7 shadow-xl shadow-slate-200; }
     .eyebrow { @apply text-sm font-extrabold uppercase tracking-widest text-asap-700; }
     .lead { @apply text-base leading-relaxed text-ink-600; }
-    .field { @apply gap-2; }
+    .field { @apply flex min-w-0 flex-col gap-2; }
     label { @apply text-base font-extrabold; }
     input, select, textarea { @apply rounded-xl border-slate-300 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition placeholder:text-slate-400 focus:border-asap-500 focus:ring-asap-100; }
     .notice { @apply rounded-xl border border-teal-200 bg-teal-50 p-4 text-base text-daun-700; }
@@ -56,8 +61,6 @@
     .priority-kritis { @apply bg-red-100 text-red-800; }
 }
 
-@media (max-width: 760px) {
-    .shell { @apply w-[calc(100%-1.75rem)]; }
-    .nav { @apply items-start flex-col; }
-    .nav-links { @apply justify-start; }
+@media (max-width: 639px) {
+    .actions > .button, .form-card form > .button, .field > .button { @apply w-full; }
 }
