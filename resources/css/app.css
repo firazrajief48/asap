@@ -30,7 +30,7 @@
 @layer components {
     .shell { @apply mx-auto w-[min(1160px,calc(100%-2rem))]; }
     .nav { @apply flex items-center justify-between gap-6 py-5; }
-    .brand img { @apply h-11 w-11 rounded-xl border-2 border-white object-cover shadow-md; }
+    .brand img { @apply h-8 w-8 rounded-xl border-2 border-white object-contain shadow-md; }
     .nav-links a:not(.button) { @apply rounded-xl px-3.5 py-2.5 font-bold text-ink-900 no-underline transition hover:bg-white hover:text-asap-700; }
     .button { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-asap-500 px-5 py-3 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-asap-600; }
     .button.secondary { @apply border border-line bg-white text-ink-900 shadow-none hover:border-asap-500 hover:bg-asap-50; }

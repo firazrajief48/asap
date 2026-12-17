@@ -17,11 +17,22 @@
         .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 0; }
         .brand-lockup { display:flex; align-items:center; gap:12px; text-decoration:none; }
         .brand { display:flex; align-items:center; gap:9px; text-decoration:none; font-weight:900; letter-spacing:-.04em; font-size:1.35rem; }
-        .brand img { width:44px; height:44px; object-fit:cover; border-radius:12px; border:2px solid #fff; box-shadow:0 2px 8px rgba(16,42,67,.18); }
+        .brand img { width:2rem; height:2rem; object-fit:contain; border-radius:10px; border:2px solid #fff; box-shadow:0 2px 8px rgba(16,42,67,.18); }
         .brand-copy { display:block; line-height:1.05; }
         .brand-copy small { display:block; color:var(--muted); font-size:.68rem; letter-spacing:.01em; font-weight:700; margin-top:4px; }
-        .unesa-mark { display:flex; align-items:center; gap:7px; padding-left:12px; border-left:1px solid var(--line); color:var(--navy); font-weight:900; font-size:.8rem; letter-spacing:.04em; }
-        .unesa-mark span { display:grid; place-items:center; width:30px; height:30px; border:2px solid var(--navy); border-radius:50%; font-size:.63rem; }
+        .unesa-mark { display:flex; align-items:center; gap:9px; padding-left:12px; border-left:1px solid var(--line); color:var(--navy); }
+        .unesa-mark img { width:2rem; height:2rem; object-fit:contain; }
+        .unesa-copy { display:block; line-height:1.05; font-weight:900; font-size:.8rem; }
+        .unesa-copy small { display:block; max-width:135px; color:var(--muted); font-size:.68rem; letter-spacing:.01em; font-weight:700; line-height:1.15; margin-top:4px; }
+        .unesa-label { font-size:.78rem; letter-spacing:.04em; }
+        .login-identity { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+        .login-identity img { width:auto; height:2.25rem; object-fit:contain; }
+        .login-identity img:first-child { width:2.25rem; }
+        .login-identity img + img { height:2.75rem; padding-left:14px; border-left:1px solid var(--line); }
+        .footer-identity { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+        .footer-identity img { width:auto; height:2.25rem; object-fit:contain; }
+        .footer-identity img:first-child { width:2.25rem; }
+        .footer-identity img + img { height:2.75rem; padding-left:14px; border-left:1px solid var(--line); }
         .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
         .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
         .nav-links a:hover, .nav-links a:focus { background:#fff; outline:3px solid #ffd3c6; }
@@ -75,8 +86,8 @@
     <header class="shell">
         <nav class="nav" aria-label="Navigasi utama">
             <div class="brand-lockup">
-                <a class="brand" href="{{ url('/') }}"><img src="{{ asset('logo.jpeg') }}" alt="Logo ASAP"><span class="brand-copy">ASAP<small>Aplikasi Siaga Api &amp; Penyelamatan</small></span></a>
-                <div class="unesa-mark" aria-label="Universitas Negeri Surabaya"><span>U</span> UNESA</div>
+                <a class="brand" href="{{ url('/') }}"><img class="h-8 w-8" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><span class="brand-copy">ASAP<small>Aplikasi Siaga Api &amp; Penyelamatan</small></span></a>
+                <div class="unesa-mark"><img class="h-8 w-8" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"><span class="unesa-copy">UNESA<small>Universitas Negeri Surabaya</small></span></div>
             </div>
             <div class="nav-links">
                 <a href="{{ route('public.smoke-advisories') }}">Informasi dampak asap</a>
@@ -88,7 +99,7 @@
         </nav>
     </header>
     <main id="main-content">@yield('content')</main>
-    <footer class="footer"><div class="shell"><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan UNESA untuk lingkungan yang lebih aman.</span></div></footer>
+    <footer class="footer"><div class="shell"><div class="footer-identity"><img class="h-9 w-9" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><img class="h-9 w-auto" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"></div><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan perguruan tinggi untuk lingkungan yang lebih aman.</span></div></footer>
     @stack('scripts')
 </body>
 </html>
