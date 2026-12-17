@@ -1,0 +1,1 @@
+// Entry point Vite. Interaksi halaman publik tetap dikelola oleh masing-masing view.

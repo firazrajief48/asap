@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\InternalAuthController;
 use App\Http\Controllers\PublicReportController;
 use App\Http\Controllers\SmokeAdvisoryController;
+use App\Http\Controllers\OperationalReportController;
+use App\Http\Controllers\LeadershipDashboardController;
 use App\Http\Middleware\EnsureRole;
 use App\Models\Report;
 use App\Models\ReportEvidence;
@@ -11,6 +13,12 @@ use App\Services\EvidenceStorageService;
 use App\Support\RoleSlug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Collection;
+
+Route::get('/', fn () => view('public.home', ['advisories' => new Collection()]))->name('public.home');
+Route::view('lapor', 'public.report')->name('public.reports.form');
+Route::view('cek-tiket', 'public.status')->name('public.reports.status-form');
+Route::view('internal/login', 'auth.login')->name('internal.login.form');
 
 Route::get('informasi-asap', [SmokeAdvisoryController::class, 'publicInfo'])->name('public.smoke-advisories');
 
@@ -21,35 +29,41 @@ Route::prefix('public/reports')->controller(PublicReportController::class)->grou
 });
 
 Route::prefix('internal/auth')->controller(InternalAuthController::class)->group(function (): void {
-    Route::post('login', 'login')->middleware('guest')->name('internal.login');
+    Route::post('login', 'login')->middleware(['guest', 'throttle:6,1'])->name('internal.login');
     Route::post('logout', 'logout')->middleware('auth')->name('internal.logout');
 });
 
 Route::middleware(['auth', EnsureRole::class.':'.implode(',', RoleSlug::INTERNAL)])->prefix('internal')->group(function (): void {
-    Route::get('informasi-asap', [SmokeAdvisoryController::class, 'index'])->name('internal.smoke-advisories.index');
-    Route::get('informasi-asap/tambah', [SmokeAdvisoryController::class, 'create'])->name('internal.smoke-advisories.create');
-    Route::post('informasi-asap', [SmokeAdvisoryController::class, 'store'])->name('internal.smoke-advisories.store');
-    Route::get('informasi-asap/{smokeAdvisory}/ubah', [SmokeAdvisoryController::class, 'edit'])->name('internal.smoke-advisories.edit');
-    Route::put('informasi-asap/{smokeAdvisory}', [SmokeAdvisoryController::class, 'update'])->name('internal.smoke-advisories.update');
-    Route::patch('informasi-asap/{smokeAdvisory}/arsipkan', [SmokeAdvisoryController::class, 'archive'])->name('internal.smoke-advisories.archive');
+    Route::middleware(EnsureRole::class.':'.implode(',', [RoleSlug::ADMIN_DINAS, RoleSlug::OPERATOR_PUSAT, RoleSlug::BPBD_DAMKAR]))->group(function (): void {
+        Route::get('informasi-asap', [SmokeAdvisoryController::class, 'index'])->name('internal.smoke-advisories.index');
+        Route::get('informasi-asap/tambah', [SmokeAdvisoryController::class, 'create'])->name('internal.smoke-advisories.create');
+        Route::post('informasi-asap', [SmokeAdvisoryController::class, 'store'])->name('internal.smoke-advisories.store');
+        Route::get('informasi-asap/{smokeAdvisory}/ubah', [SmokeAdvisoryController::class, 'edit'])->name('internal.smoke-advisories.edit');
+        Route::put('informasi-asap/{smokeAdvisory}', [SmokeAdvisoryController::class, 'update'])->name('internal.smoke-advisories.update');
+        Route::patch('informasi-asap/{smokeAdvisory}/arsipkan', [SmokeAdvisoryController::class, 'archive'])->name('internal.smoke-advisories.archive');
+    });
+
+    Route::controller(OperationalReportController::class)->prefix('operasional/laporan')->group(function (): void {
+        Route::get('/', 'index')->name('internal.operational-reports.index');
+        Route::get('{report}', 'show')->name('internal.operational-reports.show');
+        Route::post('{report}/verifikasi', 'verify')->name('internal.operational-reports.verify');
+        Route::patch('{report}/prioritas', 'priority')->name('internal.operational-reports.priority');
+        Route::post('{report}/penugasan', 'assign')->name('internal.operational-reports.assign');
+        Route::patch('{report}/status', 'status')->name('internal.operational-reports.status');
+        Route::post('{report}/bukti', 'evidence')->name('internal.operational-reports.evidence');
+    });
+
+    Route::controller(LeadershipDashboardController::class)->prefix('pimpinan')->group(function (): void {
+        Route::get('dashboard', 'dashboard')->name('internal.leadership.dashboard');
+        Route::get('dashboard/export.csv', 'export')->name('internal.leadership.export');
+        Route::get('peta-sebaran', 'map')->name('internal.leadership.map');
+    });
 
     Route::get('reports/{report}/evidence/{evidence}', function (Report $report, ReportEvidence $evidence, EvidenceStorageService $storage) {
         abort_unless($evidence->report_id === $report->id, 404);
         request()->user()->can('viewEvidence', $report) || abort(403);
         $file = $storage->download($evidence);
-        return response($file['contents'], 200, ['Content-Type' => $file['mime'], 'Content-Disposition' => 'attachment; filename="'.addslashes($file['filename']).'"', 'X-Content-Type-Options' => 'nosniff']);
+        return response($file['contents'], 200, ['Content-Type' => $file['mime'], 'Content-Disposition' => 'attachment; filename="'.$file['filename'].'"', 'X-Content-Type-Options' => 'nosniff']);
     })->name('internal.reports.evidence.download');
 
-    Route::post('reports/{report}/evidence', function (Request $request, Report $report, EvidenceStorageService $storage) {
-        $request->user()->can('viewEvidence', $report) || abort(403);
-        $request->validate(['file' => ['required', 'file', 'max:10240', 'mimes:jpg,jpeg,png,webp']]);
-        return response()->json($storage->store($report, $request->file('file')), 201);
-    })->middleware('throttle:10,1')->name('internal.reports.evidence.store');
-
-    Route::post('reports/{report}/audit/{action}', function (Request $request, Report $report, string $action, AuditLogService $audit) {
-        abort_unless(in_array($action, ['verifikasi', 'ubah_prioritas', 'penugasan', 'ubah_status', 'eskalasi', 'kelola_info_asap'], true), 404);
-        abort_unless($request->user()->can(match ($action) { 'verifikasi' => 'verify', 'ubah_prioritas' => 'changePriority', 'penugasan' => 'assign', 'ubah_status' => 'changeStatus', 'eskalasi' => 'escalate', default => 'view' }, $report), 403);
-        $audit->record($action, $report, ['payload_keys' => array_keys($request->except(['password', 'token']))], [], [], true);
-        return response()->json(['message' => 'Aksi dicatat.']);
-    })->name('internal.reports.audit');
 });

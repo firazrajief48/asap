@@ -1,8 +1,8 @@
 @extends('layouts.app', ['title' => 'Buat laporan — ASAP'])
 @section('content')
-<div class="shell form-wrap"><div class="form-card"><div class="eyebrow">Laporan publik</div><h1 style="font-size:clamp(2rem,5vw,3.2rem)">Apa yang kamu lihat?</h1><p class="lead">Isi informasi seperlunya. Jangan mendekati api atau mengambil risiko demi foto.</p>
+<div class="shell form-wrap"><div class="form-card"><div class="eyebrow">Laporan publik</div><h1 class="text-4xl sm:text-5xl">Apa yang kamu lihat?</h1><p class="lead">Isi informasi seperlunya. Jangan mendekati api atau mengambil risiko demi foto.</p>
 <div id="result" aria-live="polite"></div>
-<form id="report-form" action="{{ route('public.reports.store') }}" method="post" enctype="multipart/form-data"><div class="form-grid">
+<form id="report-form" action="{{ route('public.reports.store') }}" method="post" enctype="multipart/form-data">@csrf<div class="form-grid">
     <div class="field"><label for="report_type">Jenis kejadian <span aria-hidden="true">*</span></label><select id="report_type" name="report_type" required><option value="">Pilih jenis</option><option value="titik_api">Titik api</option><option value="asap">Asap</option><option value="dugaan_pembakaran">Dugaan pembakaran</option></select></div>
     <div class="field"><label for="urgency_level">Tingkat urgensi <span aria-hidden="true">*</span></label><select id="urgency_level" name="urgency_level" required><option value="">Pilih urgensi</option><option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option><option value="kritis">Kritis — ada bahaya langsung</option></select></div>
     <div class="field"><label for="latitude">Latitude <span aria-hidden="true">*</span></label><input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Contoh: -6.200000" required></div>

@@ -4,21 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'ASAP — Layanan Informasi dan Pelaporan' }}</title>
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="ASAP — Aplikasi Siaga Api & Penyelamatan. Lapor Cepat, Tangani Tepat.">
+    <title>{{ $title ?? 'ASAP — Aplikasi Siaga Api & Penyelamatan' }}</title>
     <style>
-        :root { --ink:#17212b; --muted:#5d6b78; --cream:#fffaf2; --card:#fff; --line:#e5e9ed; --orange:#f25b35; --orange-dark:#b83d22; --teal:#087f76; --soft:#fff0e9; --shadow:0 18px 50px rgba(28,43,54,.10); }
+        :root { --ink:#102a43; --muted:#486581; --cream:#f7f9fc; --card:#fff; --line:#d9e2ec; --orange:#d9482b; --orange-dark:#a8321f; --teal:#087f76; --navy:#102a43; --soft:#fff0e9; --shadow:0 18px 50px rgba(16,42,67,.12); }
         * { box-sizing:border-box; }
         html { scroll-behavior:smooth; }
         body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; }
         a { color:inherit; }
-        .shell { width:min(1120px,calc(100% - 40px)); margin:auto; }
-        .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 0; }
-        .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:-.03em; font-size:1.3rem; }
-        .brand img { width:42px; height:42px; object-fit:cover; border-radius:13px; }
+        .shell { width:min(1160px,calc(100% - 40px)); margin:auto; }
+        .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 0; }
+        .brand-lockup { display:flex; align-items:center; gap:12px; text-decoration:none; }
+        .brand { display:flex; align-items:center; gap:9px; text-decoration:none; font-weight:900; letter-spacing:-.04em; font-size:1.35rem; }
+        .brand img { width:44px; height:44px; object-fit:cover; border-radius:12px; border:2px solid #fff; box-shadow:0 2px 8px rgba(16,42,67,.18); }
+        .brand-copy { display:block; line-height:1.05; }
+        .brand-copy small { display:block; color:var(--muted); font-size:.68rem; letter-spacing:.01em; font-weight:700; margin-top:4px; }
+        .unesa-mark { display:flex; align-items:center; gap:7px; padding-left:12px; border-left:1px solid var(--line); color:var(--navy); font-weight:900; font-size:.8rem; letter-spacing:.04em; }
+        .unesa-mark span { display:grid; place-items:center; width:30px; height:30px; border:2px solid var(--navy); border-radius:50%; font-size:.63rem; }
         .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
         .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
         .nav-links a:hover, .nav-links a:focus { background:#fff; outline:3px solid #ffd3c6; }
-        .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 20px; border:0; border-radius:14px; background:var(--orange); color:#fff; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; box-shadow:0 8px 18px rgba(242,91,53,.20); }
+        .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 20px; border:0; border-radius:14px; background:var(--orange); color:#fff; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; box-shadow:0 8px 18px rgba(217,72,43,.20); }
         .button:hover, .button:focus { background:var(--orange-dark); }
         .button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:none; }
         .button.teal { background:var(--teal); box-shadow:0 8px 18px rgba(8,127,118,.18); }
@@ -53,18 +60,26 @@
         .notice { border-radius:14px; padding:14px 16px; margin:18px 0; background:#edf8f6; color:#075e58; }
         .error { background:#fff0ed; color:#9e2e1d; }
         .footer { border-top:1px solid var(--line); padding:28px 0 42px; color:var(--muted); }
+        :focus-visible { outline:3px solid #f6a08d; outline-offset:3px; }
+        .skip-link { position:absolute; left:-9999px; top:8px; z-index:10; padding:10px 14px; background:#fff; color:var(--navy); border-radius:8px; }
+        .skip-link:focus { left:8px; }
         .pill { display:inline-flex; border-radius:999px; padding:5px 11px; background:#fff0e9; color:var(--orange-dark); font-size:.85rem; font-weight:800; }
         .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
         @media (max-width:760px) { .shell { width:min(100% - 28px,600px); } .nav { align-items:flex-start; flex-direction:column; } .nav-links { justify-content:flex-start; } .hero { grid-template-columns:1fr; padding-top:32px; gap:25px; } .grid,.form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } .section-head { display:block; } }
     </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
     <header class="shell">
         <nav class="nav" aria-label="Navigasi utama">
-            <a class="brand" href="{{ url('/') }}"><img src="{{ asset('logo.jpeg') }}" alt="Logo ASAP"><span>ASAP</span></a>
+            <div class="brand-lockup">
+                <a class="brand" href="{{ url('/') }}"><img src="{{ asset('logo.jpeg') }}" alt="Logo ASAP"><span class="brand-copy">ASAP<small>Aplikasi Siaga Api &amp; Penyelamatan</small></span></a>
+                <div class="unesa-mark" aria-label="Universitas Negeri Surabaya"><span>U</span> UNESA</div>
+            </div>
             <div class="nav-links">
-                <a href="{{ url('/') }}#dampak-asap">Dampak asap</a>
+                <a href="{{ route('public.smoke-advisories') }}">Informasi dampak asap</a>
                 <a href="{{ url('/') }}#cara-aman">Cara aman</a>
                 <a href="{{ url('/lapor') }}">Lapor kejadian</a>
                 <a href="{{ url('/cek-tiket') }}">Cek tiket</a>
@@ -72,8 +87,8 @@
             </div>
         </nav>
     </header>
-    <main>@yield('content')</main>
-    <footer class="footer"><div class="shell"><strong>ASAP</strong> · Informasi dan pelaporan asap untuk lingkungan yang lebih aman.</div></footer>
+    <main id="main-content">@yield('content')</main>
+    <footer class="footer"><div class="shell"><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan UNESA untuk lingkungan yang lebih aman.</span></div></footer>
     @stack('scripts')
 </body>
 </html>

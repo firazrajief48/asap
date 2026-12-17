@@ -12,11 +12,11 @@ class Report extends Model
 {
     use HasFactory, HasIndonesianLabels;
 
-    protected $fillable = ['ticket_code', 'region_id', 'reporter_user_id', 'assigned_to_user_id', 'report_type', 'urgency_level', 'priority_level', 'latitude', 'longitude', 'location_accuracy_m', 'location_source', 'address_note', 'occurred_at', 'reported_at', 'handling_status', 'description', 'is_anonymous', 'reporter_name', 'reporter_email', 'reporter_phone', 'identity_consent_at', 'privacy_notice_version', 'identity_expires_at', 'is_suspected_arson', 'arson_notes'];
+    protected $fillable = ['ticket_code', 'region_id', 'reporter_user_id', 'assigned_to_user_id', 'report_type', 'urgency_level', 'priority_level', 'latitude', 'longitude', 'location_accuracy_m', 'location_source', 'address_note', 'occurred_at', 'reported_at', 'handling_status', 'description', 'field_notes', 'verified_at', 'is_anonymous', 'reporter_name', 'reporter_email', 'reporter_phone', 'identity_consent_at', 'privacy_notice_version', 'identity_expires_at', 'is_suspected_arson', 'arson_notes'];
 
     protected function casts(): array
     {
-        return ['latitude' => 'decimal:7', 'longitude' => 'decimal:7', 'location_accuracy_m' => 'decimal:2', 'occurred_at' => 'datetime', 'reported_at' => 'datetime', 'identity_consent_at' => 'datetime', 'identity_expires_at' => 'datetime', 'is_anonymous' => 'boolean', 'is_suspected_arson' => 'boolean'];
+        return ['latitude' => 'decimal:7', 'longitude' => 'decimal:7', 'location_accuracy_m' => 'decimal:2', 'occurred_at' => 'datetime', 'reported_at' => 'datetime', 'verified_at' => 'datetime', 'identity_consent_at' => 'datetime', 'identity_expires_at' => 'datetime', 'is_anonymous' => 'boolean', 'is_suspected_arson' => 'boolean'];
     }
 
     public function region(): BelongsTo { return $this->belongsTo(Region::class); }

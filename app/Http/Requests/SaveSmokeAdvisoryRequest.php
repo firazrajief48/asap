@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\RoleSlug;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,7 +10,11 @@ class SaveSmokeAdvisoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->is_active === true;
+        $user = $this->user();
+
+        return $user?->is_active === true
+            && $user->role
+            && in_array($user->role->slug, [RoleSlug::ADMIN_DINAS, RoleSlug::OPERATOR_PUSAT, RoleSlug::BPBD_DAMKAR], true);
     }
 
     public function rules(): array

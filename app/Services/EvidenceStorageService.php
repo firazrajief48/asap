@@ -23,9 +23,10 @@ class EvidenceStorageService
         $path = 'reports/'.$report->getKey().'/'.bin2hex(random_bytes(16)).'.enc';
         $disk = Storage::disk('private');
         $disk->put($path, Crypt::encryptString($plain));
+        $originalName = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($file->getClientOriginalName())) ?: 'bukti.'.$file->extension();
         $evidence = $report->evidences()->create([
             'uploaded_by_user_id' => auth()->id(), 'storage_disk' => 'private', 'file_path' => $path,
-            'original_filename' => $file->getClientOriginalName(), 'mime_type' => $file->getMimeType(),
+            'original_filename' => mb_substr($originalName, 0, 255), 'mime_type' => $file->getMimeType(),
             'file_size_bytes' => strlen($plain), 'sha256' => hash('sha256', $plain),
             'encryption_algorithm' => 'Laravel Crypt (AES-256-CBC)', 'encryption_key_reference' => 'APP_KEY',
             'metadata' => ['encrypted' => true, 'source' => 'internal_upload'],

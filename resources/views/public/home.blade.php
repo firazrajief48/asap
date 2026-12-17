@@ -4,9 +4,9 @@
 <section class="shell hero">
     <div>
         <div class="eyebrow">Akses cepat untuk warga</div>
-        <h1>Asap terlihat? <span style="color:var(--orange)">Laporkan sekarang.</span></h1>
+        <h1>Asap terlihat? <span class="text-asap-500">Laporkan sekarang.</span></h1>
         <p class="lead">Bantu tim merespons lebih cepat. Kirim laporan dalam beberapa langkah, lalu pantau progresnya dengan tiket laporan.</p>
-        <div class="actions"><a class="button" href="{{ url('/lapor') }}">Buat laporan</a><a class="button secondary" href="{{ url('/cek-tiket') }}">Cek tiket laporan</a></div>
+        <div class="actions"><a class="button" href="{{ url('/lapor') }}">Buat laporan sekarang</a><a class="button secondary" href="{{ url('/cek-tiket') }}">Cek tiket laporan</a></div>
     </div>
     <aside class="hero-card" aria-label="Pesan keselamatan">
         <div class="icon" aria-hidden="true">🌫️</div><h2>Utamakan napas aman</h2>
