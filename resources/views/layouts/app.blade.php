@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'ASAP — Layanan Informasi dan Pelaporan' }}</title>
+    <style>
+        :root { --ink:#17212b; --muted:#5d6b78; --cream:#fffaf2; --card:#fff; --line:#e5e9ed; --orange:#f25b35; --orange-dark:#b83d22; --teal:#087f76; --soft:#fff0e9; --shadow:0 18px 50px rgba(28,43,54,.10); }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; }
+        a { color:inherit; }
+        .shell { width:min(1120px,calc(100% - 40px)); margin:auto; }
+        .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 0; }
+        .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:-.03em; font-size:1.3rem; }
+        .brand img { width:42px; height:42px; object-fit:cover; border-radius:13px; }
+        .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+        .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
+        .nav-links a:hover, .nav-links a:focus { background:#fff; outline:3px solid #ffd3c6; }
+        .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 20px; border:0; border-radius:14px; background:var(--orange); color:#fff; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; box-shadow:0 8px 18px rgba(242,91,53,.20); }
+        .button:hover, .button:focus { background:var(--orange-dark); }
+        .button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:none; }
+        .button.teal { background:var(--teal); box-shadow:0 8px 18px rgba(8,127,118,.18); }
+        .hero { padding:54px 0 64px; display:grid; grid-template-columns:1.2fr .8fr; gap:60px; align-items:center; }
+        .eyebrow { color:var(--orange-dark); font-weight:850; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem; }
+        h1,h2,h3 { line-height:1.15; letter-spacing:-.04em; margin:0 0 18px; }
+        h1 { font-size:clamp(2.3rem,6vw,4.5rem); max-width:700px; }
+        h2 { font-size:clamp(1.8rem,4vw,2.7rem); }
+        .lead { color:var(--muted); font-size:1.12rem; max-width:640px; }
+        .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+        .hero-card { background:var(--soft); border-radius:30px; padding:30px; box-shadow:var(--shadow); }
+        .hero-card .icon { font-size:3.5rem; }
+        .section { padding:58px 0; }
+        .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:25px; }
+        .section-head p { color:var(--muted); margin:0; }
+        .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:25px; box-shadow:0 8px 25px rgba(28,43,54,.04); }
+        .card h3 { font-size:1.25rem; }
+        .card p { color:var(--muted); margin:0; }
+        .form-wrap { max-width:800px; margin:40px auto 80px; }
+        .form-card { background:#fff; border:1px solid var(--line); border-radius:24px; padding:clamp(22px,5vw,44px); box-shadow:var(--shadow); }
+        .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+        .field { display:flex; flex-direction:column; gap:7px; }
+        .field.full { grid-column:1/-1; }
+        label { font-weight:800; }
+        input, select, textarea { width:100%; border:1px solid #cbd4da; border-radius:12px; padding:13px 14px; color:var(--ink); background:#fff; font:inherit; font-size:1rem; }
+        input:focus, select:focus, textarea:focus { border-color:var(--orange); outline:3px solid #ffd9cf; }
+        textarea { min-height:120px; resize:vertical; }
+        .hint { color:var(--muted); font-size:.9rem; }
+        .check { display:flex; flex-direction:row; align-items:flex-start; gap:10px; font-weight:600; }
+        .check input { width:20px; height:20px; margin-top:4px; accent-color:var(--orange); }
+        .notice { border-radius:14px; padding:14px 16px; margin:18px 0; background:#edf8f6; color:#075e58; }
+        .error { background:#fff0ed; color:#9e2e1d; }
+        .footer { border-top:1px solid var(--line); padding:28px 0 42px; color:var(--muted); }
+        .pill { display:inline-flex; border-radius:999px; padding:5px 11px; background:#fff0e9; color:var(--orange-dark); font-size:.85rem; font-weight:800; }
+        .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+        @media (max-width:760px) { .shell { width:min(100% - 28px,600px); } .nav { align-items:flex-start; flex-direction:column; } .nav-links { justify-content:flex-start; } .hero { grid-template-columns:1fr; padding-top:32px; gap:25px; } .grid,.form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } .section-head { display:block; } }
+    </style>
+    @stack('head')
+</head>
+<body>
+    <header class="shell">
+        <nav class="nav" aria-label="Navigasi utama">
+            <a class="brand" href="{{ url('/') }}"><img src="{{ asset('logo.jpeg') }}" alt="Logo ASAP"><span>ASAP</span></a>
+            <div class="nav-links">
+                <a href="{{ url('/') }}#dampak-asap">Dampak asap</a>
+                <a href="{{ url('/') }}#cara-aman">Cara aman</a>
+                <a href="{{ url('/lapor') }}">Lapor kejadian</a>
+                <a href="{{ url('/cek-tiket') }}">Cek tiket</a>
+                <a class="button secondary" href="{{ url('/internal/login') }}">Login internal</a>
+            </div>
+        </nav>
+    </header>
+    <main>@yield('content')</main>
+    <footer class="footer"><div class="shell"><strong>ASAP</strong> · Informasi dan pelaporan asap untuk lingkungan yang lebih aman.</div></footer>
+    @stack('scripts')
+</body>
+</html>
