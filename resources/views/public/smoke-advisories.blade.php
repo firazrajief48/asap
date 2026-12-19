@@ -20,8 +20,8 @@
                     <div class="section-head"><div><h2 id="heading-{{ $type }}">{{ $heading }}</h2><p>{{ $advisories[$type]->count() }} informasi aktif</p></div></div>
                     <div class="grid">
                         @foreach ($advisories[$type] as $advisory)
-                            <article class="card" style="border-top:5px solid {{ $advisory->severity_level === 'darurat' ? '#b83d22' : ($advisory->severity_level === 'siaga' ? '#f25b35' : '#087f76') }}">
-                                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="pill">{{ $advisory->severity_label }}</span>@if ($advisory->is_emergency)<span class="pill" style="background:#ffe1dc">DARURAT</span>@endif</div>
+                            <article class="card advisory-{{ $advisory->severity_level }}">
+                                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="pill">{{ $advisory->severity_label }}</span>@if ($advisory->is_emergency)<span class="pill emergency-pill">DARURAT</span>@endif</div>
                                 <h3 style="margin-top:16px">{{ $advisory->title }}</h3>
                                 <p style="white-space:pre-line">{{ $advisory->message }}</p>
                                 @if ($type === 'layanan_pengungsian')
@@ -38,3 +38,16 @@
     @endif
 </div>
 @endsection
+
+@push('head')<style>
+    .advisory-darurat { border-top:5px solid #b91c1c; }
+    .advisory-siaga { border-top:5px solid #c2410c; }
+    .advisory-waspada { border-top:5px solid #a16207; }
+    .advisory-informasi { border-top:5px solid #0f766e; }
+    .emergency-pill { background:#fee2e2; color:#991b1b; }
+    html.dark .advisory-darurat { border-top-color:#f87171; }
+    html.dark .advisory-siaga { border-top-color:#fb923c; }
+    html.dark .advisory-waspada { border-top-color:#facc15; }
+    html.dark .advisory-informasi { border-top-color:#2dd4bf; }
+    html.dark .emergency-pill { background:#450a0a; color:#fecaca; }
+</style>@endpush

@@ -15,6 +15,24 @@
 3. Isi `DB_*` di `.env`, lalu jalankan `composer install`, `php artisan key:generate`, `php artisan migrate --seed`.
 4. Jalankan `php artisan serve`. Akses `/` untuk publik, `/lapor` untuk laporan, `/cek-tiket` untuk status, dan `/internal/login` untuk staf.
 
+### Memuat ulang wilayah Jawa Timur
+
+Data wilayah bertingkat disimpan offline pada `database/data/jawa-timur.json` dan mencakup 38 Kabupaten/Kota, seluruh Kecamatan, serta seluruh Desa/Kelurahan Jawa Timur. Seeder menormalkan nama menjadi `Kab. ...` atau `Kota ...` dan aman dijalankan berulang berdasarkan kode administrasi.
+
+Jalankan setelah migrasi:
+
+```bash
+php artisan db:seed --class=AdministrativeRegionSeeder --force
+```
+
+Atau ulangi seluruh data awal (gunakan hanya pada database development/yang memang boleh di-seed):
+
+```bash
+php artisan migrate:fresh --seed --force
+```
+
+Dataset bersumber dari [ibnux/data-indonesia](https://github.com/ibnux/data-indonesia), disalin ke repository agar proses seed tidak membutuhkan koneksi internet.
+
 Seeder membuat akun demo dengan password `ASAP-ChangeMe-2026!`; **wajib diganti atau dinonaktifkan sebelum produksi**.
 
 ## Test otomatis

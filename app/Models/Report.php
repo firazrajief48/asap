@@ -12,7 +12,7 @@ class Report extends Model
 {
     use HasFactory, HasIndonesianLabels;
 
-    protected $fillable = ['ticket_code', 'region_id', 'reporter_user_id', 'assigned_to_user_id', 'report_type', 'urgency_level', 'priority_level', 'latitude', 'longitude', 'location_accuracy_m', 'location_source', 'address_note', 'occurred_at', 'reported_at', 'handling_status', 'description', 'field_notes', 'verified_at', 'is_anonymous', 'reporter_name', 'reporter_email', 'reporter_phone', 'identity_consent_at', 'privacy_notice_version', 'identity_expires_at', 'is_suspected_arson', 'arson_notes'];
+    protected $fillable = ['ticket_code', 'region_id', 'village_id', 'reporter_user_id', 'assigned_to_user_id', 'report_type', 'urgency_level', 'priority_level', 'latitude', 'longitude', 'location_accuracy_m', 'location_source', 'address_note', 'occurred_at', 'reported_at', 'handling_status', 'description', 'field_notes', 'verified_at', 'is_anonymous', 'reporter_name', 'reporter_email', 'reporter_phone', 'identity_consent_at', 'privacy_notice_version', 'identity_expires_at', 'is_suspected_arson', 'arson_notes'];
 
     protected function casts(): array
     {
@@ -20,6 +20,7 @@ class Report extends Model
     }
 
     public function region(): BelongsTo { return $this->belongsTo(Region::class); }
+    public function village(): BelongsTo { return $this->belongsTo(Village::class); }
     public function reporter(): BelongsTo { return $this->belongsTo(User::class, 'reporter_user_id'); }
     public function assignee(): BelongsTo { return $this->belongsTo(User::class, 'assigned_to_user_id'); }
     public function evidences(): HasMany { return $this->hasMany(ReportEvidence::class); }

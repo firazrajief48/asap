@@ -17,17 +17,20 @@ class PublicReportController
     public function store(StorePublicReportRequest $request, EvidenceStorageService $evidence, AuditLogService $audit): JsonResponse
     {
         $data = $request->validated();
+        $latitude = $data['latitude'] ?? null;
+        $longitude = $data['longitude'] ?? null;
         $fingerprint = hash('sha256', implode('|', [
-            $request->ip(), $data['report_type'], $data['latitude'], $data['longitude'], $data['occurred_at'],
+            $request->ip(), $data['report_type'], $latitude ?? '', $longitude ?? '', $data['occurred_at'],
         ]));
         abort_if(Cache::has('public-report:'.$fingerprint), 429, 'Laporan serupa baru saja diterima. Silakan tunggu sebelum mengirim ulang.');
 
-        $duplicate = Report::query()
-            ->where('report_type', $data['report_type'])
-            ->whereBetween('reported_at', [now()->subMinutes(10), now()])
-            ->whereBetween('latitude', [(float) $data['latitude'] - 0.001, (float) $data['latitude'] + 0.001])
-            ->whereBetween('longitude', [(float) $data['longitude'] - 0.001, (float) $data['longitude'] + 0.001])
-            ->exists();
+        $duplicate = $latitude !== null && $longitude !== null
+            && Report::query()
+                ->where('report_type', $data['report_type'])
+                ->whereBetween('reported_at', [now()->subMinutes(10), now()])
+                ->whereBetween('latitude', [(float) $latitude - 0.001, (float) $latitude + 0.001])
+                ->whereBetween('longitude', [(float) $longitude - 0.001, (float) $longitude + 0.001])
+                ->exists();
         abort_if($duplicate, 422, 'Laporan serupa di sekitar titik tersebut sudah diterima dalam 10 menit terakhir.');
 
         $report = DB::transaction(function () use ($request, $data, $evidence, $audit): Report {
@@ -35,12 +38,13 @@ class PublicReportController
             $report = Report::create([
                 'ticket_code' => $this->ticketCode(),
                 'region_id' => $data['region_id'] ?? null,
+                'village_id' => $data['village_id'] ?? null,
                 'reporter_user_id' => $request->user()?->id,
                 'report_type' => $data['report_type'],
                 'urgency_level' => $data['urgency_level'],
                 'priority_level' => $data['urgency_level'],
-                'latitude' => $data['latitude'],
-                'longitude' => $data['longitude'],
+                'latitude' => $latitude,
+                'longitude' => $longitude,
                 'location_accuracy_m' => $data['location_accuracy_m'] ?? null,
                 'location_source' => 'public_form',
                 'address_note' => $data['address_note'] ?? null,
@@ -58,10 +62,19 @@ class PublicReportController
                 'arson_notes' => $data['arson_notes'] ?? null,
             ]);
             $report->statusLogs()->create(['new_status' => 'baru', 'changed_at' => now()]);
-            if ($request->hasFile('photo')) {
-                $evidence->store($report, $request->file('photo'));
+            $files = array_merge(
+                $request->file('evidences', []),
+                $request->file('photos', []),
+                $request->hasFile('photo') ? [$request->file('photo')] : [],
+            );
+            foreach ($files as $file) {
+                $evidence->store($report, $file);
             }
-            $audit->record('terima_laporan_publik', $report, ['anonymous' => $anonymous], [], [], true);
+            $audit->record('terima_laporan_publik', $report, [
+                'anonymous' => $anonymous,
+                'evidence_count' => count($files),
+                'has_location' => $latitude !== null && $longitude !== null,
+            ], [], [], true);
             return $report;
         });
 

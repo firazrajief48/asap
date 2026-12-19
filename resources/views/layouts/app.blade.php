@@ -8,6 +8,15 @@
     <meta name="description" content="ASAP — Aplikasi Siaga Api & Penyelamatan. Lapor Cepat, Tangani Tepat.">
     <link rel="icon" type="image/png" href="{{ asset('images/asap-mark.png') }}">
     <title>{{ $title ?? 'ASAP — Aplikasi Siaga Api & Penyelamatan' }}</title>
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('asap-theme');
+                const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (!savedTheme && prefersDark));
+            } catch (_) {}
+        })();
+    </script>
     <style>
         :root { --ink:#102a43; --muted:#486581; --cream:#f7f9fc; --card:#fff; --line:#d9e2ec; --orange:#d9482b; --orange-dark:#a8321f; --teal:#087f76; --navy:#102a43; --soft:#fff0e9; --shadow:0 18px 50px rgba(16,42,67,.12); }
         *, *::before, *::after { box-sizing:border-box; }
@@ -15,7 +24,7 @@
         body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
         a { color:inherit; }
         .shell { width:min(1160px,calc(100% - 40px)); margin:auto; }
-        .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 0; }
+        .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; }
         .brand-lockup { display:flex; align-items:center; gap:12px; text-decoration:none; min-width:0; }
         .brand { display:flex; align-items:center; gap:9px; text-decoration:none; font-weight:900; letter-spacing:-.04em; font-size:1.35rem; }
         .brand img { width:2rem; height:2rem; object-fit:contain; }
@@ -36,9 +45,13 @@
         .footer-identity img + img { height:2.75rem; padding-left:14px; border-left:1px solid var(--line); }
         .nav-toggle { display:none; min-height:44px; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
         .nav-toggle-icon { display:inline-block; margin-right:7px; font-size:1.2rem; line-height:1; }
-        .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
-        .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
-        .nav-links a:hover, .nav-links a:focus { background:#fff; outline:3px solid #ffd3c6; }
+        .theme-toggle { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:40px; height:40px; padding:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
+        .theme-toggle-icon { width:1.25rem; height:1.25rem; }
+        .theme-toggle .moon-icon, html.dark .theme-toggle .sun-icon { display:none; }
+        html.dark .theme-toggle .moon-icon { display:block; }
+        .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; justify-content:flex-end; white-space:nowrap; }
+        .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; white-space:nowrap; }
+        .nav-links a:hover { background:#fff; }
         .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 20px; border:0; border-radius:14px; background:var(--orange); color:#fff; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; box-shadow:0 8px 18px rgba(217,72,43,.20); }
         .button:hover, .button:focus { background:var(--orange-dark); }
         .button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:none; }
@@ -60,15 +73,7 @@
         .card h3 { font-size:1.25rem; }
         .card p { color:var(--muted); margin:0; }
         .form-wrap { max-width:800px; margin:40px auto 80px; }
-        .form-card { background:#fff; border:1px solid var(--line); border-radius:24px; padding:clamp(22px,5vw,44px); box-shadow:var(--shadow); }
         .form-grid { display:grid; grid-template-columns:1fr; gap:18px; }
-        .field { display:flex; flex-direction:column; gap:7px; }
-        .field.full { grid-column:1/-1; }
-        label { font-weight:800; }
-        input, select, textarea { width:100%; border:1px solid #cbd4da; border-radius:12px; padding:13px 14px; color:var(--ink); background:#fff; font:inherit; font-size:1rem; }
-        input:focus, select:focus, textarea:focus { border-color:var(--orange); outline:3px solid #ffd9cf; }
-        textarea { min-height:120px; resize:vertical; }
-        .hint { color:var(--muted); font-size:.9rem; }
         .check { display:flex; flex-direction:row; align-items:flex-start; gap:10px; font-weight:600; }
         .check input { width:20px; height:20px; margin-top:4px; accent-color:var(--orange); }
         .notice { border-radius:14px; padding:14px 16px; margin:18px 0; background:#edf8f6; color:#075e58; }
@@ -79,16 +84,30 @@
         .skip-link:focus { left:8px; }
         .pill { display:inline-flex; border-radius:999px; padding:5px 11px; background:#fff0e9; color:var(--orange-dark); font-size:.85rem; font-weight:800; }
         .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-        @media (min-width:640px) { .grid,.form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-        @media (min-width:1024px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-        @media (max-width:900px) {
+        html.dark { color-scheme:dark; --ink:#e5edf5; --muted:#a9bbcc; --cream:#0b1724; --card:#132536; --line:#294158; --navy:#e5edf5; --soft:#1b2b3b; --shadow:0 18px 50px rgba(0,0,0,.28); }
+        html.dark .nav-toggle, html.dark .theme-toggle, html.dark .button.secondary, html.dark .skip-link { background:#132536; color:var(--ink); }
+        html.dark .theme-toggle { border-color:var(--line); }
+        html.dark .card, html.dark .form-card { background:var(--card); border-color:var(--line); }
+        html.dark .nav-links a:not(.button):hover { background:#1b2b3b; }
+        html.dark input, html.dark select, html.dark textarea { background:#102131; color:var(--ink); border-color:var(--line); color-scheme:dark; }
+        html.dark select option { background:#102131; color:#e5edf5; }
+        html.dark input::placeholder, html.dark textarea::placeholder { color:#8fa6ba; opacity:1; }
+        html.dark .notice { background:#062c2a; color:#ccfbf1; border:1px solid #115e59; }
+        html.dark .notice.error { background:#450a0a; color:#fee2e2; border-color:#991b1b; }
+        html.dark .pill { background:#431407; color:#fed7aa; }
+        html.dark .leaflet-popup-content-wrapper, html.dark .leaflet-popup-tip { background:#132536; color:#e5edf5; }
+        html.dark .leaflet-control-zoom a { background:#132536; color:#e5edf5; border-color:#294158; }
+        html.dark .footer { border-color:var(--line); }
+        @media (min-width:640px) { .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:1100px) {
             .shell { width:min(100% - 28px,760px); }
-            .nav { align-items:center; gap:12px; }
+            .nav { align-items:center; gap:16px; }
             .nav-toggle { display:block; }
-            .nav-links { display:none; width:100%; align-items:stretch; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); }
+            .nav-links { display:none; width:100%; align-items:stretch; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow); }
             .nav-links.is-open { display:flex; }
             .nav-links a { width:100%; }
             .nav-links .button { width:100%; }
+            .nav-links .theme-toggle { align-self:flex-end; }
             .hero { grid-template-columns:1fr; padding-top:32px; gap:25px; }
             .section-head { align-items:flex-start; flex-direction:column; }
         }
@@ -109,7 +128,7 @@
 <body>
     <a class="skip-link" href="#main-content">Lewati ke konten</a>
     <header class="shell">
-        <nav class="nav" aria-label="Navigasi utama">
+        <nav class="nav flex items-center justify-between gap-4" aria-label="Navigasi utama">
             <div class="brand-lockup">
                 <a class="brand" href="{{ url('/') }}"><img class="h-8 w-8" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><span class="brand-copy">ASAP<small>Aplikasi Siaga Api &amp; Penyelamatan</small></span></a>
                 <div class="unesa-mark"><img class="h-8 w-8" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"><span class="unesa-copy">UNESA<small>Universitas Negeri Surabaya</small></span></div>
@@ -121,6 +140,10 @@
                 <a href="{{ url('/lapor') }}">Lapor kejadian</a>
                 <a href="{{ url('/cek-tiket') }}">Cek tiket</a>
                 <a class="button secondary" href="{{ url('/internal/login') }}">Login internal</a>
+                <button class="theme-toggle h-10 w-10" type="button" aria-label="Aktifkan mode gelap" title="Ganti mode gelap atau terang">
+                    <svg class="theme-toggle-icon sun-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+                    <svg class="theme-toggle-icon moon-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"></path></svg>
+                </button>
             </div>
         </nav>
     </header>
@@ -128,6 +151,21 @@
     <footer class="footer"><div class="shell"><div class="footer-identity"><img class="h-9 w-9" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><img class="h-9 w-auto" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"></div><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan perguruan tinggi untuk lingkungan yang lebih aman.</span></div></footer>
     @stack('scripts')
     <script>
+        const themeToggle = document.querySelector('.theme-toggle');
+        const updateThemeToggle = () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (themeToggle) {
+                themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+                themeToggle.setAttribute('title', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+            }
+        };
+        updateThemeToggle();
+        themeToggle?.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('asap-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+            updateThemeToggle();
+        });
+
         const navToggle = document.querySelector('.nav-toggle');
         const navLinks = document.querySelector('#primary-navigation');
         if (navToggle && navLinks) {

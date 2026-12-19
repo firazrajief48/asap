@@ -12,6 +12,8 @@ class DatabaseSeeder extends Seeder
     {
         $now = now();
 
+        $this->call(AdministrativeRegionSeeder::class);
+
         $roles = [
             ['name' => 'Administrator Dinas Kehutanan', 'slug' => 'admin_dinas', 'description' => 'Administrator sistem Dinas Kehutanan Provinsi Jawa Timur.'],
             ['name' => 'Pimpinan', 'slug' => 'pimpinan', 'description' => 'Pemantauan dan pengambilan keputusan pimpinan.'],

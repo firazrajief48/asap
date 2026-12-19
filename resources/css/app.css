@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --color-asap-50: #fff7f3;
     --color-asap-100: #ffe9df;
@@ -20,7 +22,7 @@
     }
 
     body {
-        @apply bg-slate-50 text-ink-900 antialiased;
+        @apply bg-slate-50 text-ink-900 antialiased dark:bg-slate-950 dark:text-slate-100;
     }
 
     h1, h2, h3 {
@@ -28,7 +30,7 @@
     }
 
     button, a, input, select, textarea {
-        @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-asap-100 focus-visible:ring-offset-2;
+        @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-asap-100 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-600 dark:focus-visible:ring-offset-slate-950;
     }
 }
 
@@ -36,29 +38,32 @@
     .shell { @apply mx-auto w-[calc(100%-1.75rem)] sm:w-[min(1160px,calc(100%-2.5rem))]; }
     .nav { @apply flex items-center justify-between gap-6 py-5; }
     .brand img { @apply h-8 w-8 object-contain; }
-    .nav-links a:not(.button) { @apply rounded-xl px-3.5 py-2.5 font-bold text-ink-900 no-underline transition hover:bg-white hover:text-asap-700; }
+    .nav-links a:not(.button) { @apply rounded-xl px-3.5 py-2.5 font-bold text-ink-900 no-underline transition hover:bg-white hover:text-asap-700 dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-300; }
     .button { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-asap-500 px-5 py-3 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-asap-600; }
-    .button.secondary { @apply border border-line bg-white text-ink-900 shadow-none hover:border-asap-500 hover:bg-asap-50; }
+    .button.secondary { @apply border border-line bg-white text-ink-900 shadow-none hover:border-asap-500 hover:bg-asap-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-orange-400 dark:hover:bg-slate-700; }
     .button.teal { @apply bg-daun-500 shadow-lg shadow-teal-100 hover:bg-daun-700; }
-    .card, .form-card { @apply rounded-2xl border border-line bg-white p-6 shadow-sm; }
-    .hero-card { @apply rounded-2xl border border-asap-100 bg-asap-50 p-7 shadow-xl shadow-slate-200; }
-    .eyebrow { @apply text-sm font-extrabold uppercase tracking-widest text-asap-700; }
-    .lead { @apply text-base leading-relaxed text-ink-600; }
+    .card, .form-card { @apply rounded-2xl border border-line bg-white p-6 text-ink-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; }
+    .hero-card { @apply rounded-2xl border border-asap-100 bg-asap-50 p-7 text-ink-900 shadow-xl shadow-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:shadow-slate-950; }
+    .eyebrow { @apply text-sm font-extrabold uppercase tracking-widest text-asap-700 dark:text-orange-300; }
+    .lead { @apply text-base leading-relaxed text-ink-600 dark:text-slate-300; }
     .field { @apply flex min-w-0 flex-col gap-2; }
     label { @apply text-base font-extrabold; }
-    input, select, textarea { @apply rounded-xl border-slate-300 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition placeholder:text-slate-400 focus:border-asap-500 focus:ring-asap-100; }
-    .notice { @apply rounded-xl border border-teal-200 bg-teal-50 p-4 text-base text-daun-700; }
-    .notice.error { @apply border-red-200 bg-red-50 text-red-800; }
-    .pill { @apply inline-flex rounded-full bg-asap-100 px-3 py-1 text-sm font-extrabold text-asap-700; }
+    input, select, textarea { @apply w-full rounded-xl border-slate-300 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition placeholder:text-slate-500 focus:border-asap-500 focus:ring-asap-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-orange-400 dark:focus:ring-orange-900; }
+    select option { @apply bg-white text-slate-900 dark:bg-slate-800 dark:text-slate-100; }
+    input[type="date"], input[type="datetime-local"] { @apply dark:[color-scheme:dark]; }
+    input[type="file"] { @apply box-border min-w-0 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-asap-50 file:px-3 file:py-1 file:font-bold file:text-asap-700 dark:file:bg-slate-700 dark:file:text-slate-100; }
+    .notice { @apply rounded-xl border border-teal-200 bg-teal-50 p-4 text-base text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100; }
+    .notice.error { @apply border-red-200 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-100; }
+    .pill { @apply inline-flex rounded-full bg-asap-100 px-3 py-1 text-sm font-extrabold text-asap-700 dark:bg-orange-950 dark:text-orange-200; }
     .status { @apply inline-flex rounded-full px-3 py-1 text-sm font-extrabold; }
-    .status-baru, .status-ditolak { @apply bg-red-100 text-red-800; }
-    .status-diverifikasi, .status-ditugaskan { @apply bg-amber-100 text-amber-800; }
-    .status-dalam_penanganan, .status-terkendali { @apply bg-teal-100 text-daun-700; }
-    .status-selesai { @apply bg-green-100 text-green-800; }
-    .priority-rendah { @apply bg-slate-100 text-slate-700; }
-    .priority-sedang { @apply bg-blue-100 text-blue-800; }
-    .priority-tinggi { @apply bg-amber-100 text-amber-800; }
-    .priority-kritis { @apply bg-red-100 text-red-800; }
+    .status-baru, .status-ditolak { @apply bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-100; }
+    .status-diverifikasi, .status-ditugaskan { @apply bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100; }
+    .status-dalam_penanganan, .status-terkendali { @apply bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-100; }
+    .status-selesai { @apply bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-100; }
+    .priority-rendah { @apply bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-100; }
+    .priority-sedang { @apply bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-100; }
+    .priority-tinggi { @apply bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100; }
+    .priority-kritis { @apply bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-100; }
 }
 
 @media (max-width: 639px) {
