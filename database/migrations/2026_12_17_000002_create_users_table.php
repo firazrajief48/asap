@@ -14,6 +14,7 @@ return new class extends Migration
                 ->constrained('roles')
                 ->restrictOnDelete();
             $table->string('name', 150);
+            $table->string('username', 100)->nullable()->unique();
             $table->string('email', 150)->unique();
             $table->string('password');
             $table->string('agency_name', 150)->nullable();

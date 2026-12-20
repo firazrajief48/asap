@@ -103,4 +103,13 @@ class OperationalReportController extends Controller
         $storage->store($report, $request->file('file'));
         return back()->with('success', 'Dokumentasi bukti tersimpan untuk diteruskan sesuai kewenangan.');
     }
+
+    public function forwardEvidence(Request $request, Report $report, AuditLogService $audit): RedirectResponse
+    {
+        abort_unless($report->report_type === 'dugaan_pembakaran' || $report->is_suspected_arson, 422, 'Penerusan hanya untuk kategori dugaan pembakaran.');
+        $data = $request->validate(['evidence_id' => 'required|exists:report_evidences,id']);
+        abort_unless($report->evidences()->whereKey($data['evidence_id'])->exists(), 404);
+        $audit->record('penerusan_bukti_polri', $report, ['evidence_id' => $data['evidence_id'], 'target' => 'mitra_polri'], [], [], true, true);
+        return back()->with('success', 'Bukti diteruskan secara tercatat kepada Mitra POLRI.');
+    }
 }

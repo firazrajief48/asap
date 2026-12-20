@@ -1,0 +1,9 @@
+@extends('layouts.internal', ['title' => 'Manajemen akun — ASAP', 'heading' => 'Manajemen akun & role'])
+@section('content')
+<div class="mx-auto max-w-7xl space-y-6">
+    <section class="card"><h2>Tambah user internal / mitra</h2><form method="post" action="{{ route('internal.admin.users.store') }}" class="form-grid">@csrf
+        <div class="field"><label>Nama</label><input name="name" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password awal</label><input name="password" type="password" minlength="12" required></div><div class="field"><label>Role</label><select name="role_id" required>@foreach($roles as $role)<option value="{{ $role->id }}">{{ $role->name }}</option>@endforeach</select></div><div class="field"><label>Instansi</label><input name="agency_name"></div><div class="field"><label>Jabatan</label><input name="position"></div><div class="field"><label>Telepon</label><input name="phone"></div><div class="field full"><button class="button" type="submit">Buat akun</button></div>
+    </form></section>
+    <section class="card table-scroll"><h2>Daftar akun</h2><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody>@foreach($users as $user)<tr><td>{{ $user->name }}<small class="block">{{ $user->agency_name }}</small></td><td>{{ $user->email }}</td><td>{{ $user->role?->name }}</td><td>{{ $user->status_label }}</td><td><form method="post" action="{{ route('internal.admin.users.toggle', $user) }}">@csrf @method('PATCH')<button class="button secondary" type="submit">{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button></form></td></tr>@endforeach</tbody></table>{{ $users->links() }}</section>
+</div>
+@endsection

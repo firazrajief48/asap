@@ -13,7 +13,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasIndonesianLabels;
 
-    protected $fillable = ['role_id', 'name', 'email', 'password', 'agency_name', 'position', 'phone', 'is_active', 'last_login_at'];
+    protected $fillable = ['role_id', 'name', 'username', 'email', 'password', 'agency_name', 'position', 'phone', 'is_active', 'last_login_at'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -34,4 +34,15 @@ class User extends Authenticatable
     public function auditLogs(): HasMany { return $this->hasMany(AuditLog::class); }
 
     public function getStatusLabelAttribute(): string { return $this->is_active ? 'Aktif' : 'Tidak aktif'; }
+
+    public function getRoleSlugAttribute(): ?string
+    {
+        return $this->role?->slug;
+    }
+
+    public function hasRole(string|array $roles): bool
+    {
+        return $this->is_active
+            && in_array($this->roleSlug, (array) $roles, true);
+    }
 }

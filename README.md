@@ -33,7 +33,7 @@ php artisan migrate:fresh --seed --force
 
 Dataset bersumber dari [ibnux/data-indonesia](https://github.com/ibnux/data-indonesia), disalin ke repository agar proses seed tidak membutuhkan koneksi internet.
 
-Seeder membuat akun demo dengan password `ASAP-ChangeMe-2026!`; **wajib diganti atau dinonaktifkan sebelum produksi**.
+Seeder membuat akun ujicoba dengan username sederhana (`admin`, `pimpinan`, `operator`, `petugas`, `bnpb`, `polri`, `bpbd`) dan password `123`; login juga menerima email. Kredensial ini **hanya untuk lokal/ujicoba dan wajib diganti atau dinonaktifkan sebelum produksi**. Daftar lengkap ada di `akun-ujicoba.txt`.
 
 ## Test otomatis
 

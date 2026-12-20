@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Report;
+use App\Models\Escalation;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -50,6 +51,12 @@ class LeadershipDashboardController extends Controller
         return view('internal.leadership.map', ['reports' => $reports, 'filters' => request()->only(['from', 'to'])]);
     }
 
+    public function escalations(): View
+    {
+        $this->ensureLeadershipAccess();
+        return view('internal.leadership.escalations', ['escalations' => Escalation::with(['report.region', 'rule'])->open()->latest('triggered_at')->paginate(20)]);
+    }
+
     private function filteredReports()
     {
         return Report::query()
@@ -59,6 +66,6 @@ class LeadershipDashboardController extends Controller
 
     private function ensureLeadershipAccess(): void
     {
-        abort_unless(in_array(request()->user()->role?->slug, ['pimpinan', 'admin_dinas', 'operator_pusat'], true), 403);
+        abort_unless(request()->user()->hasRole('pimpinan'), 403);
     }
 }

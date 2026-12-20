@@ -11,8 +11,14 @@ class EnsureRole
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
+        $allowedRoles = collect($roles)
+            ->flatMap(fn (string $role): array => explode(',', $role))
+            ->map(fn (string $role): string => trim($role))
+            ->filter()
+            ->values()
+            ->all();
 
-        abort_unless($user && $user->is_active && $user->role && in_array($user->role->slug, $roles, true), 403, 'Peran tidak berwenang.');
+        abort_unless($user?->hasRole($allowedRoles), 403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
 
         return $next($request);
     }

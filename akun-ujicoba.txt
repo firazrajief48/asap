@@ -1,0 +1,18 @@
+Akun Ujicoba ASAP
+==================
+
+Password semua akun: 123
+
+Username   Email                         Peran
+admin      admin.asap@example.test        Administrator Dinas Kehutanan
+pimpinan   pimpinan.asap@example.test     Pimpinan
+operator   operator.asap@example.test     Operator Pusat
+petugas    petugas.asap@example.test      Petugas Lapangan
+bnpb       mitra.bnpb@example.test        Mitra BNPB
+polri      mitra.polri@example.test       Mitra POLRI
+bpbd       mitra.bpbd@example.test        Mitra BPBD/Damkar
+
+Catatan:
+- Login dapat menggunakan username sederhana atau alamat email.
+- Akun dan password ini hanya untuk development/ujicoba.
+- Ganti password atau nonaktifkan akun-akun ini sebelum aplikasi digunakan di produksi.

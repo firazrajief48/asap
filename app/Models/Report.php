@@ -27,6 +27,7 @@ class Report extends Model
     public function assignments(): HasMany { return $this->hasMany(ReportAssignment::class); }
     public function statusLogs(): HasMany { return $this->hasMany(StatusLog::class); }
     public function escalations(): HasMany { return $this->hasMany(Escalation::class); }
+    public function mitraNotes(): HasMany { return $this->hasMany(MitraReportNote::class); }
 
     public function scopeType($query, string $type) { return $query->where('report_type', $type); }
     public function scopeJenis($query, string $type) { return $this->scopeType($query, $type); }
@@ -52,5 +53,5 @@ class Report extends Model
     public function getReportTypeLabelAttribute(): ?string { return $this->labelFor($this->report_type, ['titik_api' => 'Titik Api', 'asap' => 'Asap', 'dugaan_pembakaran' => 'Dugaan Pembakaran']); }
     public function getUrgencyLabelAttribute(): ?string { return $this->labelFor($this->urgency_level, ['rendah' => 'Rendah', 'sedang' => 'Sedang', 'tinggi' => 'Tinggi', 'kritis' => 'Kritis']); }
     public function getPriorityLabelAttribute(): ?string { return $this->labelFor($this->priority_level, ['rendah' => 'Rendah', 'sedang' => 'Sedang', 'tinggi' => 'Tinggi', 'kritis' => 'Kritis']); }
-    public function getStatusLabelAttribute(): ?string { return $this->labelFor($this->handling_status, ['baru' => 'Baru', 'diverifikasi' => 'Diverifikasi', 'ditugaskan' => 'Ditugaskan', 'dalam_penanganan' => 'Dalam Penanganan', 'terkendali' => 'Terkendali', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak']); }
+    public function getStatusLabelAttribute(): ?string { return $this->labelFor($this->handling_status, ['baru' => 'Baru', 'diverifikasi' => 'Diverifikasi', 'ditugaskan' => 'Menuju Lokasi / Ditugaskan', 'dalam_penanganan' => 'Sedang Ditangani', 'terkendali' => 'Terkendali', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak']); }
 }

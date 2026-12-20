@@ -17,7 +17,9 @@ final class RoleSlug
         self::PETUGAS_LAPANGAN, self::BNPB, self::POLRI, self::BPBD_DAMKAR,
     ];
 
-    public const EVIDENCE = self::INTERNAL;
+    // Evidence rahasia hanya tersedia untuk pengelola internal; mitra POLRI
+    // mendapat akses melalui controller yang memeriksa laporan diteruskan POLRI.
+    public const EVIDENCE = [self::ADMIN_DINAS, self::PIMPINAN, self::OPERATOR_PUSAT];
 
     public const PERSONAL_DATA = [
         self::ADMIN_DINAS, self::PIMPINAN, self::OPERATOR_PUSAT,
