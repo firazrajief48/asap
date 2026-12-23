@@ -1,0 +1,5 @@
+kind: wasmer.io/App.v0
+name: asap-karhutla
+owner: firazrajief48
+package: .
+debug: false

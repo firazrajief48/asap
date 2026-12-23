@@ -1,18 +1,19 @@
-Akun Ujicoba ASAP
-==================
+Akun Ujicoba ASAP (Development Lokal)
+======================================
 
 Password semua akun: 123
 
-Username   Email                         Peran
-admin      admin.asap@example.test        Administrator Dinas Kehutanan
-pimpinan   pimpinan.asap@example.test     Pimpinan
-operator   operator.asap@example.test     Operator Pusat
-petugas    petugas.asap@example.test      Petugas Lapangan
-bnpb       mitra.bnpb@example.test        Mitra BNPB
-polri      mitra.polri@example.test       Mitra POLRI
-bpbd       mitra.bpbd@example.test        Mitra BPBD/Damkar
+| Username | Email fallback              | Role                          | Redirect dashboard |
+|----------|-----------------------------|-------------------------------|--------------------|
+| admin    | admin.asap@example.test     | Administrator Dinas Kehutanan | /admin/dashboard   |
+| pimpinan | pimpinan.asap@example.test  | Pimpinan                      | /pimpinan/dashboard |
+| operator | operator.asap@example.test  | Operator Pusat                | /operator/dashboard |
+| petugas  | petugas.asap@example.test   | Petugas Lapangan              | /petugas/tugas     |
+| bnpb     | mitra.bnpb@example.test     | Mitra BNPB                    | /mitra/bnpb/dashboard |
+| polri    | mitra.polri@example.test    | Mitra POLRI                   | /mitra/polri/dugaan-pembakaran |
+| bpbd     | mitra.bpbd@example.test     | Mitra BPBD/Damkar             | /mitra/bpbd/penugasan |
 
 Catatan:
-- Login dapat menggunakan username sederhana atau alamat email.
-- Akun dan password ini hanya untuk development/ujicoba.
+- Login dapat menggunakan username sederhana atau email fallback (case-insensitive dan boleh diberi spasi).
+- Akun ini khusus untuk development/ujicoba lokal, bukan untuk produksi.
 - Ganti password atau nonaktifkan akun-akun ini sebelum aplikasi digunakan di produksi.

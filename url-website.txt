@@ -1,0 +1,7 @@
+URL website: [BELUM_LOGIN_WASMER]
+Status: Persiapan konfigurasi selesai; deploy Wasmer menunggu login.
+Tanggal persiapan: 2026-12-23
+
+Perintah lanjutan:
+wasmer login
+wasmer deploy --non-interactive --app-name asap-karhutla --owner firazrajief48 --env-file wasmer.env.example

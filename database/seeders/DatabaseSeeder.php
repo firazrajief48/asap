@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {
@@ -30,6 +30,8 @@ class DatabaseSeeder extends Seeder
                 [...$role, 'updated_at' => $now, 'created_at' => $now]
             );
         }
+
+        $this->call(TestAccountSeeder::class);
 
         $regions = [
             ['code' => 'ARJUNO', 'name' => 'Gunung Arjuno', 'region_type' => 'gunung', 'regency_city' => 'Pasuruan/Malang/Mojokerto/Batu', 'reference_latitude' => -7.7628, 'reference_longitude' => 112.5890, 'elevation_m' => 3339],
@@ -58,35 +60,6 @@ class DatabaseSeeder extends Seeder
             DB::table('escalation_rules')->updateOrInsert(
                 ['priority_level' => $rule['priority_level'], 'target_agency_name' => null],
                 [...$rule, 'target_role_slug' => 'operator_pusat', 'is_active' => true, 'updated_at' => $now, 'created_at' => $now]
-            );
-        }
-
-        $users = [
-            ['role' => 'admin_dinas', 'username' => 'admin', 'name' => 'Admin ASAP', 'email' => 'admin.asap@example.test', 'agency' => 'Dinas Kehutanan Provinsi Jawa Timur', 'position' => 'Administrator Dinas Kehutanan'],
-            ['role' => 'pimpinan', 'username' => 'pimpinan', 'name' => 'Pimpinan Dinas', 'email' => 'pimpinan.asap@example.test', 'agency' => 'Dinas Kehutanan Provinsi Jawa Timur', 'position' => 'Pimpinan'],
-            ['role' => 'operator_pusat', 'username' => 'operator', 'name' => 'Operator Pusat', 'email' => 'operator.asap@example.test', 'agency' => 'Dinas Kehutanan Provinsi Jawa Timur', 'position' => 'Operator Pusat'],
-            ['role' => 'petugas_lapangan', 'username' => 'petugas', 'name' => 'Petugas Lapangan', 'email' => 'petugas.asap@example.test', 'agency' => 'Dinas Kehutanan Provinsi Jawa Timur', 'position' => 'Petugas Lapangan'],
-            ['role' => 'mitra_bnpb', 'username' => 'bnpb', 'name' => 'Mitra BNPB', 'email' => 'mitra.bnpb@example.test', 'agency' => 'BNPB', 'position' => 'Koordinator Mitra'],
-            ['role' => 'mitra_polri', 'username' => 'polri', 'name' => 'Mitra POLRI', 'email' => 'mitra.polri@example.test', 'agency' => 'POLRI', 'position' => 'Koordinator Mitra'],
-            ['role' => 'mitra_bpbd_damkar', 'username' => 'bpbd', 'name' => 'Mitra BPBD Damkar', 'email' => 'mitra.bpbd@example.test', 'agency' => 'BPBD/Dinas Pemadam Kebakaran', 'position' => 'Koordinator Mitra'],
-        ];
-
-        foreach ($users as $user) {
-            $roleId = DB::table('roles')->where('slug', $user['role'])->value('id');
-            User::updateOrCreate(
-                ['email' => $user['email']],
-                [
-                    'role_id' => $roleId,
-                    'name' => $user['name'],
-                    'username' => $user['username'],
-                    // User::$casts hashes this plaintext value exactly once.
-                    'password' => '123',
-                    'agency_name' => $user['agency'],
-                    'position' => $user['position'],
-                    'is_active' => true,
-                    'updated_at' => $now,
-                    'created_at' => $now,
-                ]
             );
         }
 

@@ -33,9 +33,15 @@ Route::prefix('public/reports')->controller(PublicReportController::class)->grou
 });
 
 Route::prefix('internal/auth')->controller(InternalAuthController::class)->group(function (): void {
-    Route::post('login', 'login')->middleware(['guest', 'throttle:6,1'])->name('internal.login');
+    // Keep the historical endpoint working, but make /internal/login the
+    // canonical form action so a normal Laravel POST receives a redirect.
+    Route::post('login', 'login')->middleware(['guest', 'throttle:6,1']);
     Route::post('logout', 'logout')->middleware('auth')->name('internal.logout');
 });
+
+Route::post('internal/login', [InternalAuthController::class, 'login'])
+    ->middleware(['guest', 'throttle:6,1'])
+    ->name('internal.login');
 
 Route::middleware('auth')->controller(InternalDashboardController::class)->group(function (): void {
     Route::get('admin/dashboard', 'show')->middleware(EnsureRole::class.':'.RoleSlug::ADMIN_DINAS)->name('internal.admin.dashboard');

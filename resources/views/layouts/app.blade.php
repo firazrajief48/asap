@@ -46,9 +46,9 @@
         .nav-toggle { display:none; min-height:44px; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
         .nav-toggle-icon { display:inline-block; margin-right:7px; font-size:1.2rem; line-height:1; }
         .theme-toggle { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:40px; height:40px; padding:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
-        .theme-toggle-icon { width:1.25rem; height:1.25rem; }
-        .theme-toggle .moon-icon, html.dark .theme-toggle .sun-icon { display:none; }
-        html.dark .theme-toggle .moon-icon { display:block; }
+        .theme-toggle-icon { display:block; flex:0 0 auto; width:20px; height:20px; }
+        .theme-toggle [data-theme-icon="moon"], html.dark .theme-toggle [data-theme-icon="sun"] { display:none; }
+        html.dark .theme-toggle [data-theme-icon="moon"] { display:block; }
         .nav-links { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; justify-content:flex-end; white-space:nowrap; }
         .nav-links a { padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; white-space:nowrap; }
         .nav-links a:hover { background:#fff; }
@@ -140,9 +140,9 @@
                 <a href="{{ url('/lapor') }}">Lapor kejadian</a>
                 <a href="{{ url('/cek-tiket') }}">Cek tiket</a>
                 <a class="button secondary" href="{{ url('/internal/login') }}">Login internal</a>
-                <button class="theme-toggle h-10 w-10" type="button" aria-label="Aktifkan mode gelap" title="Ganti mode gelap atau terang">
-                    <svg class="theme-toggle-icon sun-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-                    <svg class="theme-toggle-icon moon-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"></path></svg>
+                <button class="theme-toggle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti mode gelap atau terang">
+                    <svg class="theme-toggle-icon block h-5 w-5 shrink-0" data-theme-icon="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l-1.41-1.41M17.66 6.34l-1.41-1.41"></path></svg>
+                    <svg class="theme-toggle-icon block h-5 w-5 shrink-0" data-theme-icon="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"></path></svg>
                 </button>
             </div>
         </nav>
@@ -151,21 +151,6 @@
     <footer class="footer"><div class="shell"><div class="footer-identity"><img class="h-9 w-9" src="{{ asset('images/asap-mark.png') }}" alt="Logo ASAP — Lapor Cepat, Tangani Tepat"><img class="h-9 w-auto" src="{{ asset('images/unesa.png') }}" alt="Logo Universitas Negeri Surabaya"></div><strong>ASAP</strong> — Aplikasi Siaga Api &amp; Penyelamatan · <em>Lapor Cepat, Tangani Tepat.</em><br><span class="hint">Kolaborasi layanan publik dan perguruan tinggi untuk lingkungan yang lebih aman.</span></div></footer>
     @stack('scripts')
     <script>
-        const themeToggle = document.querySelector('.theme-toggle');
-        const updateThemeToggle = () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            if (themeToggle) {
-                themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-                themeToggle.setAttribute('title', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-            }
-        };
-        updateThemeToggle();
-        themeToggle?.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('asap-theme', isDark ? 'dark' : 'light'); } catch (_) {}
-            updateThemeToggle();
-        });
-
         const navToggle = document.querySelector('.nav-toggle');
         const navLinks = document.querySelector('#primary-navigation');
         if (navToggle && navLinks) {

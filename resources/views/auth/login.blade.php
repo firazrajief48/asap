@@ -6,7 +6,8 @@
         <div class="eyebrow">Ruang kerja internal</div>
         <h1 class="text-4xl sm:text-5xl">Selamat datang kembali</h1>
         <p class="lead">Masuk untuk memproses laporan dan mengelola informasi dampak asap.</p>
-        <div id="login-result" aria-live="polite"></div>
+        @if (session('success'))<div class="notice" role="status">{{ session('success') }}</div>@endif
+        @if ($errors->any())<div class="notice error" role="alert">{{ $errors->first() }}</div>@endif
         <form id="login-form" action="{{ route('internal.login') }}" method="post">
             @csrf
             <div class="field">
@@ -40,19 +41,5 @@
         passwordToggle.title = isVisible ? 'Tampilkan password' : 'Sembunyikan password';
     });
 
-    document.querySelector('#login-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.currentTarget;
-        const result = document.querySelector('#login-result');
-        result.innerHTML = '<div class="notice">Memeriksa akun…</div>';
-        try {
-            const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: new FormData(form) });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.message || Object.values(data.errors || {}).flat().join(' ') || 'Login gagal.');
-            window.location.assign(data.redirect_url);
-        } catch (error) {
-            result.innerHTML = `<div class="notice error">${error.message}</div>`;
-        }
-    });
 </script>
 @endpush

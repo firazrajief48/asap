@@ -11,7 +11,6 @@ use App\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -24,7 +23,6 @@ class AdminController extends Controller
     public function storeUser(Request $request, AuditLogService $audit): RedirectResponse
     {
         $data = $request->validate(['name' => 'required|string|max:150', 'email' => 'required|email|max:150|unique:users,email', 'password' => 'required|string|min:12', 'role_id' => 'required|exists:roles,id', 'agency_name' => 'nullable|string|max:150', 'position' => 'nullable|string|max:100', 'phone' => 'nullable|string|max:30']);
-        $data['password'] = Hash::make($data['password']);
         $user = User::create($data + ['is_active' => true]);
         $audit->record('kelola_user', $user, ['event' => 'buat_user'], [], ['name' => $user->name, 'email' => $user->email, 'role_id' => $user->role_id]);
         return back()->with('success', 'Akun internal berhasil dibuat.');
