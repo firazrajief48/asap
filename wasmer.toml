@@ -10,4 +10,4 @@ module = "php/php:php"
 runner = "wasi"
 
 [command.annotations.wasi]
-main-args = ["-S", "0.0.0.0:${PORT}", "-t", ".", "public/index.php"]
+main-args = ["-S", "0.0.0.0:${PORT}", "-t", "public", "public/index.php"]
